@@ -27,7 +27,6 @@
         <meta name="apple-mobile-web-app-capable" content="yes">
         <link rel="stylesheet" href="{{ asset(mix('css/app.css')) }}" type="text/css" />
         <link rel="stylesheet" href="{{ asset('css/all.min.css?v='.config('app.version')) }}" type="text/css" />
-        <script src="{{ asset('js/fontawesome.js') }}"></script>
         @if(config('app.url') !== 'http://localhost')
         <base href="{{ config('app.url') }}">
         @else
