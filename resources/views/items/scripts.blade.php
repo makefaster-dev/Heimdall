@@ -1,3 +1,4 @@
+<script src="{{ asset(mix('js/item-edit.js')) }}"></script>
 <script src="{{ asset('js/select2.min.js') }}"></script>
 <script>
         $( function() {

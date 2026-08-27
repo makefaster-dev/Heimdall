@@ -44,3 +44,7 @@
 
 
 @endsection
+
+@section('scripts')
+<script src="{{ asset(mix('js/item-edit.js')) }}"></script>
+@endsection
