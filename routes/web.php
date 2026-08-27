@@ -34,7 +34,10 @@ Route::get('/userselect/{user}', [LoginController::class, 'setUser'])->name('use
 Route::get('/userselect', [UserController::class, 'selectUser'])->name('user.select');
 Route::get('/autologin/{uuid}', [LoginController::class, 'autologin'])->name('user.autologin');
 
-Route::get('/', [ItemController::class,'dash'])->name('dash');
+// A short private freshness window lets repeat navigations within a minute
+// reuse the cached dashboard HTML instead of waiting on the server.
+Route::get('/', [ItemController::class,'dash'])->name('dash')
+    ->middleware('cache.headers:private;max_age=60');
 Route::get('check_app_list', [ItemController::class,'checkAppList'])->name('applist');
 
 Route::get('single/{appid}', function ($appid) {

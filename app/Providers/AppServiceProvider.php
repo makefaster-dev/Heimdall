@@ -76,17 +76,23 @@ class AppServiceProvider extends ServiceProvider
             $alt_bg = '';
             $trianglify = 'false';
             $trianglify_seed = null;
+            // The background image is what the largest contentful paint waits
+            // on, so the layout preloads it; null when trianglify draws it.
+            $bg_image_url = asset('img/bg1.webp');
             if (Setting::fetch('trianglify')) {
                 $trianglify = 'true';
                 $trianglify_seed = Setting::fetch('trianglify_seed');
+                $bg_image_url = null;
             } elseif ($bg_image = Setting::fetch('background_image')) {
                 $alt_bg = ' style="background-image: url(storage/'.$bg_image.')"';
+                $bg_image_url = asset('storage/'.$bg_image);
             }
 
             $allusers = User::all();
             $current_user = User::currentUser();
 
             $view->with('alt_bg', $alt_bg);
+            $view->with('bg_image_url', $bg_image_url);
             $view->with('trianglify', $trianglify);
             $view->with('trianglify_seed', $trianglify_seed);
             $view->with('allusers', $allusers);
