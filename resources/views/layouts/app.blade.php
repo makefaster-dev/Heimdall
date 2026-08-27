@@ -25,6 +25,9 @@
         <meta name="theme-color" content="#ffffff">
         <meta name="mobile-web-app-capable" content="yes">
         <meta name="apple-mobile-web-app-capable" content="yes">
+        @if(!empty($bg_image_url))
+        <link rel="preload" as="image" href="{{ $bg_image_url }}">
+        @endif
         <link rel="stylesheet" href="{{ asset(mix('css/app.css')) }}" type="text/css" />
         <link rel="stylesheet" href="{{ asset('css/all.min.css?v='.config('app.version')) }}" type="text/css" />
         @if(config('app.url') !== 'http://localhost')
