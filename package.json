@@ -7,7 +7,8 @@
         "watch-poll": "npx mix watch -- --watch-options-poll=1000",
         "hot": "npx mix watch --hot",
         "prod": "npm run production",
-        "production": "npx mix --production",
+        "production": "npx mix --production && npm run precompress",
+        "precompress": "node scripts/precompress.mjs",
         "lint": "eslint 'resources/assets/js/*'"
     },
     "devDependencies": {
